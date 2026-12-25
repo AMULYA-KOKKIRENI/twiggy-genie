@@ -1,4 +1,7 @@
 # Twiggy Genie
+## Live Demo
+
+https://twiggy-genie-s5a8.onrender.com
 
 **AI-powered food ordering application with a FastAPI commerce backend, remote MCP server, and Genie web assistant.**
 
@@ -168,7 +171,7 @@ python -m pytest -q
 | Order tracking and cancellation | Tested |
 | Automated tests | 25 passed |
 | Persistent database | Not implemented |
-| Live deployment | Pending |
+| Live deployment | Deployed and tested |
 
 **Note:** The current application uses in-memory state. Data such as users, carts and orders may not persist after a server restart.
 
