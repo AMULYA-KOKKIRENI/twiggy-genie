@@ -202,7 +202,9 @@ Dietary and allergen restrictions are checked in application code rather than re
 
 \- Application state is not durable across restarts.
 
-\- Production deployment and live testing are pending.
+\- The application is deployed on Render using the free tier.
 
+\- Application state is in-memory and may be lost after a restart.
 
+\- Free-tier hosting may sleep after inactivity.
 
