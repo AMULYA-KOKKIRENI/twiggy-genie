@@ -1,0 +1,1624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twiggy Genie | Food Ordering</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --orange: #fc8019;
+    --dark: #252525;
+    --muted: #777;
+    --bg: #fffaf5;
+    --green: #168447;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+
+header {
+    background: white;
+    border-bottom: 1px solid #f0e8e0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 17px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+
+.logo {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: var(--orange);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.brand h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    margin: 0;
+}
+
+.brand span { color: var(--orange); }
+.nav-right { color: var(--muted); font-size: 14px; }
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 25px 60px;
+}
+
+.hero {
+    min-height: 280px;
+    border-radius: 24px;
+    padding: 42px;
+    color: white;
+    background:
+        linear-gradient(90deg, #29201aef 0%, #29201a9c 55%, #29201a30 100%),
+        url("https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=1500&q=85");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content { max-width: 570px; }
+
+.eyebrow {
+    color: #ffd4b0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.12;
+    margin: 12px 0;
+}
+
+.hero p { color: #f7e9dc; line-height: 1.6; }
+
+.search-box {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 23px;
+    box-shadow: 0 8px 30px #00000020;
+}
+
+.search-box input, .search-box select {
+    border: 1px solid #eee;
+    border-radius: 9px;
+    padding: 13px;
+    font: inherit;
+    min-width: 120px;
+}
+
+.search-box input[type="text"] { flex: 2; }
+.search-box input[type="number"], .search-box select { flex: 1; }
+
+button { font-family: inherit; cursor: pointer; }
+
+.search-btn, .add-btn {
+    background: var(--orange);
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-weight: 700;
+}
+
+.search-btn { padding: 13px 22px; }
+
+.search-btn:hover, .add-btn:hover, .checkout-btn:hover {
+    background: #e66d0c;
+}
+
+.message { color: var(--muted); font-size: 14px; margin: 18px 2px; }
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 35px 0 20px;
+}
+
+.section-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    margin: 0;
+}
+
+.section-heading span { color: var(--muted); font-size: 13px; }
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 25px;
+    align-items: start;
+}
+
+.dish-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.dish-card {
+    background: white;
+    border: 1px solid #f0eae4;
+    border-radius: 17px;
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.dish-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #00000010;
+}
+
+.dish-image {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    display: block;
+    background: #f2e8df;
+}
+
+.dish-info { padding: 15px; }
+
+.dish-info h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    margin: 0 0 7px;
+}
+
+.restaurant { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+.dish-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 13px;
+}
+
+.price { font-weight: 800; font-size: 18px; }
+
+.diet-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    background: #e9f7ed;
+    padding: 5px 8px;
+    border-radius: 20px;
+}
+
+.nonveg { color: #b54a32; background: #fff0eb; }
+
+.eta { color: var(--muted); font-size: 12px; margin-bottom: 13px; }
+
+.add-btn { width: 100%; padding: 11px; }
+
+button:disabled { opacity: .55; cursor: not-allowed; }
+
+.cart-panel {
+    background: white;
+    border: 1px solid #f0eae4;
+    border-radius: 17px;
+    padding: 20px;
+    position: sticky;
+    top: 90px;
+}
+
+.cart-panel h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 21px;
+    margin: 0 0 17px;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 25px 10px;
+    color: var(--muted);
+}
+
+.empty-cart div { font-size: 42px; margin-bottom: 10px; }
+
+.cart-row { padding: 13px 0; border-bottom: 1px solid #f0eeee; }
+
+.cart-item-layout { display: flex; align-items: center; gap: 11px; }
+
+.cart-thumb {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    background: #f2e8df;
+}
+
+.cart-details { flex: 1; min-width: 0; }
+.cart-name { font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+.cart-restaurant { color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+.cart-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    gap: 8px;
+}
+
+.quantity { display: flex; align-items: center; gap: 9px; }
+
+.quantity button {
+    min-width: 32px;
+    min-height: 32px;
+    border: 1px solid #eee;
+    background: #fff8f1;
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: var(--orange);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.quantity button:hover:not(:disabled) {
+    background: var(--orange);
+    color: white;
+}
+
+.quantity span {
+    min-width: 18px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.cart-price { font-weight: 700; font-size: 14px; }
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.cart-note { color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+.clear-btn {
+    background: #fff0eb;
+    color: #c44d30;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.order-panel {
+    margin-top: 15px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #fff8f1;
+    border: 1px solid #f0e0d2;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.order-panel h3 { margin-top: 0; }
+
+.order-action {
+    width: 100%;
+    padding: 11px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: var(--green);
+    color: white;
+    font-weight: 700;
+}
+
+.cancel-order-btn { background: #b54a32; }
+
+/* ASK TWIGGY GENIE */
+.genie-section {
+    background: white;
+    border: 1px solid #f0eae4;
+    border-radius: 17px;
+    padding: 24px;
+    margin-top: 30px;
+}
+
+.genie-section h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    margin: 0 0 12px;
+}
+
+.genie-hint {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.genie-message {
+    background: #fff8f1;
+    border: 1px solid #f0e0d2;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.genie-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.genie-input-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    font: inherit;
+}
+
+.genie-input-row button {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-weight: 700;
+}
+
+.genie-input-row button:hover { background: #e66d0c; }
+
+/* GENIE SEARCH RESULTS */
+.genie-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.genie-result-card {
+    border: 1px solid #f0eae4;
+    border-radius: 13px;
+    overflow: hidden;
+    background: white;
+}
+
+.genie-result-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    background: #fff0df;
+}
+
+.genie-result-info {
+    padding: 13px;
+}
+
+.genie-result-info h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    margin: 0 0 7px;
+}
+
+.genie-result-info p {
+    color: #777;
+    font-size: 12px;
+    margin: 6px 0;
+}
+
+.genie-select-btn {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background: #168447;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.genie-select-btn:hover { background: #106b38; }
+.genie-select-btn:disabled { background: #777; }
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid #eee;
+    background: white;
+}
+
+@media(max-width: 950px) {
+    .layout { grid-template-columns: 1fr; }
+    .cart-panel { position: static; }
+    .dish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media(max-width: 580px) {
+    main { padding: 20px 14px 40px; }
+    .hero { padding: 25px 18px; min-height: 320px; }
+    .nav { padding: 13px 15px; }
+    .nav-right { display: none; }
+    .dish-grid { grid-template-columns: 1fr; }
+    .dish-image { height: 190px; }
+    .search-box { flex-direction: column; }
+    .search-box input, .search-box select, .search-btn { width: 100%; }
+    .genie-input-row { flex-direction: column; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <div class="brand">
+            <div class="logo">🍔</div>
+            <h1>Twiggy <span>Genie</span></h1>
+        </div>
+        <div class="nav-right">Fresh food. Smart ordering. ✨</div>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">Your food, your choice</div>
+        <h2>Good food makes<br>every day better.</h2>
+        <p>Discover delicious dishes from restaurants around you.</p>
+
+        <div class="search-box">
+            <input id="search" type="text" placeholder="🔍 Search biryani, dosa, pizza...">
+
+            <select id="diet">
+                <option value="false">All food</option>
+                <option value="true">Vegetarian only</option>
+            </select>
+
+            <input id="budget" type="number" value="500" min="1" placeholder="Budget ₹">
+
+            <button type="button" class="search-btn" onclick="searchFood()">
+                Search food
+            </button>
+        </div>
+    </div>
+</section>
+
+<div id="message" class="message">Connecting to Twiggy Genie...</div>
+
+<div class="section-heading">
+    <h2>🍽️ Explore delicious food</h2>
+    <span id="resultCount">Discover your favourites</span>
+</div>
+
+<section class="layout">
+
+    <div class="dish-grid" id="results">
+        <p>Loading dishes...</p>
+    </div>
+
+    <aside class="cart-panel">
+        <h2>🛒 Your cart</h2>
+
+        <div id="cart">
+            <div class="empty-cart">
+                <div>🛍️</div>
+                Your cart is waiting for something delicious!
+            </div>
+        </div>
+
+        <div class="total-row">
+            <span>Total</span>
+            <span id="total">₹0.00</span>
+        </div>
+
+        <p class="cart-note">
+            Your cart is stored by the Twiggy Genie backend.
+            Review your selected dishes before ordering.
+        </p>
+
+        <button type="button" class="clear-btn" onclick="clearCart()">
+            Clear cart
+        </button>
+
+        <button type="button"
+                class="checkout-btn"
+                id="checkoutButton"
+                onclick="previewOrder()">
+            Proceed to checkout →
+        </button>
+
+        <div id="orderPanel" class="order-panel" hidden></div>
+    </aside>
+
+</section>
+
+<section class="genie-section">
+    <h2>✨ Ask Twiggy Genie</h2>
+
+    <p class="genie-hint">
+        Tell Genie what you want to eat. For example:
+        "Find spicy vegetarian food under ₹300 within 30 minutes, no peanuts."
+        You can also ask Genie to help you choose food.
+    </p>
+
+    <div class="genie-message">
+        Hi! I'm Genie. 👋 Tell me what you would like to eat.
+    </div>
+
+    <div class="genie-input-row">
+        <input
+            type="text"
+            id="genieInput"
+            placeholder="Tell Genie what you want to eat..."
+        >
+
+        <button type="button" onclick="sendGenieMessage()">
+            Send
+        </button>
+    </div>
+
+    <div id="genieReply" class="message"></div>
+
+    <div id="genieResults" class="genie-results"></div>
+</section>
+
+</main>
+
+<footer>🍔 Twiggy Genie — AI-powered food ordering experience</footer>
+
+<script>
+const API = "http://127.0.0.1:8000";
+
+let token = "";
+let cart = [];
+let dishCache = new Map();
+let cartBusy = false;
+
+let currentPreview = null;
+let currentOrderId = null;
+let orderBusy = false;
+
+let selectedGenieDishId = null;
+let genieBusy = false;
+
+
+// ---------------- FOOD IMAGES ----------------
+function getFoodImage(name) {
+    const food = (name || "").toLowerCase();
+
+    // Check paneer first because "Paneer Biryani" contains "biryani"
+    if (food.includes("paneer"))
+        return "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=800&auto=format&fit=crop";
+
+    if (food.includes("biryani"))
+        return "https://images.unsplash.com/photo-1559528896-c5310744cce8?auto=format&fit=crop&w=800&q=85";
+
+    if (food.includes("pizza"))
+        return "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&auto=format&fit=crop";
+
+    if (food.includes("burger"))
+        return "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&auto=format&fit=crop";
+
+    if (food.includes("dosa"))
+        return "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=800&auto=format&fit=crop";
+
+    if (food.includes("chicken") || food.includes("mutton"))
+        return "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=800&auto=format&fit=crop";
+
+    return "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&auto=format&fit=crop";
+}
+
+// If the food image fails, show a Twiggy Genie placeholder.
+function setImageFallback(img) {
+    img.onerror = function () {
+        this.onerror = null;
+
+        this.src = "data:image/svg+xml;charset=UTF-8," +
+            encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="400" height="250"
+                     viewBox="0 0 400 250">
+                    <rect width="400" height="250" fill="#fff0df"/>
+                    <text x="200" y="115"
+                          text-anchor="middle"
+                          font-size="65">🍽️</text>
+                    <text x="200" y="165"
+                          text-anchor="middle"
+                          font-family="Arial"
+                          font-size="20"
+                          fill="#795548">Twiggy Genie</text>
+                </svg>
+            `);
+    };
+}
+
+
+// ---------------- API REQUEST ----------------
+
+ async function apiRequest(path, options = {}) {
+    if (!token) {
+        throw new Error("Authentication token is missing. Please reconnect.");
+    }
+
+    const response = await fetch(API + path, {
+        ...options,
+        headers: {
+            ...(options.headers || {}),
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        }
+    });
+
+    if (!response.ok) {
+        let detail = `Request failed (${response.status})`;
+
+        try {
+            const errorData = await response.json();
+            detail = errorData.detail || errorData.message || detail;
+
+            if (Array.isArray(detail)) {
+                detail = detail.map(item => item.msg).join(", ");
+            }
+        } catch (_) {}
+
+        throw new Error(detail);
+    }
+
+    if (response.status === 204) return null;
+
+    return response.json();
+}
+
+
+// ---------------- CONNECT BACKEND ----------------
+async function connectBackend() {
+    const message = document.getElementById("message");
+
+    try {
+        token = "";
+        message.textContent = "Connecting to Twiggy Genie...";
+
+        const response = await fetch(API + "/api/eval/token", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                diet: "nonveg",
+                allergens: [],
+                city: "Hyderabad",
+                budget: 500,
+                address: "Hyderabad"
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Profile creation failed: HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data.token || typeof data.token !== "string") {
+            throw new Error("Backend did not return a valid token.");
+        }
+
+        token = data.token;
+
+        message.textContent =
+            "Authentication successful! Loading Twiggy Genie... 🍽️";
+
+        await loadCart();
+        await searchFood();
+
+        message.textContent =
+            "Welcome! Twiggy Genie is ready to serve you. 🍽️";
+
+        console.log("Twiggy Genie authentication successful.");
+
+    } catch (error) {
+        token = "";
+
+        message.textContent =
+            "Unable to connect: " + error.message;
+
+        console.error("Backend connection error:", error);
+    }
+}
+
+
+// ---------------- NORMAL FOOD SEARCH ----------------
+
+async function searchFood() {
+    if (!token) return;
+
+    const query = document.getElementById("search").value;
+    const budget = Number(document.getElementById("budget").value);
+    const vegOnly = document.getElementById("diet").value;
+
+    if (!budget || budget <= 0) {
+        document.getElementById("message").textContent =
+            "Please enter a valid budget.";
+        return;
+    }
+
+    document.getElementById("message").textContent =
+        "Finding delicious dishes for you...";
+
+    document.getElementById("results").innerHTML =
+        "<p>Loading delicious food...</p>";
+
+    try {
+        const params = new URLSearchParams({
+            query,
+            max_price: budget,
+            veg_only: vegOnly
+        });
+
+        const dishes = await apiRequest(
+            "/api/search?" + params.toString()
+        );
+
+        dishes.forEach(dish => {
+            dishCache.set(String(dish.dish_id), dish);
+        });
+
+        displayDishes(dishes);
+
+        document.getElementById("message").textContent =
+            dishes.length + " delicious dishes found.";
+
+        document.getElementById("resultCount").textContent =
+            dishes.length + " dishes available";
+
+    } catch (error) {
+        document.getElementById("results").textContent =
+            "Could not load dishes.";
+
+        document.getElementById("message").textContent =
+            "Search failed: " + error.message;
+
+        console.error(error);
+    }
+}
+
+
+// ---------------- DISPLAY NORMAL FOOD CARDS ----------------
+
+function displayDishes(dishes) {
+    const results = document.getElementById("results");
+    results.innerHTML = "";
+
+    if (!dishes.length) {
+        results.innerHTML =
+            "<p>No dishes found. Try another food or budget.</p>";
+        return;
+    }
+
+    dishes.forEach(dish => {
+        const card = document.createElement("article");
+        card.className = "dish-card";
+
+        const img = document.createElement("img");
+        img.className = "dish-image";
+        img.src = getFoodImage(dish.name);
+        img.alt = dish.name;
+        img.loading = "lazy";
+        setImageFallback(img);
+
+        const info = document.createElement("div");
+        info.className = "dish-info";
+
+        const name = document.createElement("h3");
+        name.textContent = dish.name;
+
+        const restaurant = document.createElement("div");
+        restaurant.className = "restaurant";
+        restaurant.textContent = "📍 " + dish.restaurant;
+
+        const meta = document.createElement("div");
+        meta.className = "dish-meta";
+
+        const price = document.createElement("span");
+        price.className = "price";
+        price.textContent = "₹" + dish.price;
+
+        const tag = document.createElement("span");
+        tag.className = "diet-tag";
+
+        if (dish.diet === "nonveg") tag.classList.add("nonveg");
+
+        tag.textContent = dish.diet || "Food";
+
+        meta.append(price, tag);
+
+        const eta = document.createElement("div");
+        eta.className = "eta";
+        eta.textContent =
+            "🕒 " + (dish.eta_min || "—") + " min delivery estimate";
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "add-btn";
+        button.textContent = "+ Add to cart";
+        button.disabled = cartBusy || orderBusy;
+        button.onclick = () => addToCart(dish);
+
+        info.append(name, restaurant, meta, eta, button);
+        card.append(img, info);
+
+        results.appendChild(card);
+    });
+}
+
+
+// ---------------- LOAD CART ----------------
+
+async function loadCart() {
+    if (!token) return;
+
+    const data = await apiRequest("/api/cart", {
+        method: "GET"
+    });
+
+    const backendItems = data.items || [];
+
+    cart = backendItems.map(raw => {
+        const id = String(raw.dish_id);
+        const cached = dishCache.get(id) || {};
+
+        const name = raw.name || cached.name || ("Dish " + id);
+
+        return {
+            dish_id: id,
+            name,
+            restaurant: cached.restaurant || "Restaurant",
+            restaurant_id: cached.restaurant_id || "",
+            price: Number(raw.price || 0),
+            qty: Number(raw.qty || 1),
+            image: getFoodImage(name)
+        };
+    });
+
+    displayCart();
+}
+
+
+async function setBackendQuantity(dishId, qty) {
+    return apiRequest("/api/cart/items", {
+        method: "POST",
+        body: JSON.stringify({
+            dish_id: dishId,
+            qty: qty
+        })
+    });
+}
+
+
+// ---------------- ADD TO CART ----------------
+
+async function addToCart(dish) {
+    if (cartBusy || orderBusy) return;
+
+    const existing = cart.find(
+        item => String(item.dish_id) === String(dish.dish_id)
+    );
+
+    if (cart.length > 0) {
+        const existingDish = dishCache.get(cart[0].dish_id);
+
+        if (existingDish &&
+            String(existingDish.restaurant_id) !== String(dish.restaurant_id)) {
+            alert("Please order from one restaurant at a time. Clear your cart to choose another restaurant.");
+            return;
+        }
+    }
+
+    const newQty = existing ? existing.qty + 1 : 1;
+
+    if (newQty > 50) {
+        alert("Maximum quantity is 50.");
+        return;
+    }
+
+    try {
+        setBusy(true);
+        dishCache.set(String(dish.dish_id), dish);
+
+        await setBackendQuantity(dish.dish_id, newQty);
+
+        currentPreview = null;
+        await loadCart();
+
+        document.getElementById("message").textContent =
+            dish.name + " added to your cart.";
+
+    } catch (error) {
+        alert("Could not add item: " + error.message);
+    } finally {
+        setBusy(false);
+    }
+}
+
+
+async function changeQuantity(dishId, newQty) {
+    if (cartBusy || orderBusy || newQty < 0) return;
+
+    try {
+        setBusy(true);
+
+        await setBackendQuantity(dishId, newQty);
+
+        currentPreview = null;
+        await loadCart();
+
+        document.getElementById("message").textContent =
+            newQty === 0
+                ? "Dish removed from your cart."
+                : "Cart quantity updated.";
+
+    } catch (error) {
+        alert("Could not update quantity: " + error.message);
+
+        try {
+            await loadCart();
+        } catch (refreshError) {
+            console.error(refreshError);
+        }
+    } finally {
+        setBusy(false);
+    }
+}
+
+
+// ---------------- CART BUSY STATE ----------------
+
+function setBusy(value) {
+    cartBusy = value;
+    displayCart();
+
+    document.querySelectorAll(".add-btn").forEach(button => {
+        button.disabled = value || orderBusy;
+    });
+
+    const clearButton = document.querySelector(".clear-btn");
+
+    if (clearButton) {
+        clearButton.disabled = value || orderBusy || cart.length === 0;
+    }
+
+    document.getElementById("checkoutButton").disabled =
+        value || orderBusy || cart.length === 0;
+}
+
+
+// ---------------- DISPLAY CART ----------------
+
+function displayCart() {
+    const cartDiv = document.getElementById("cart");
+    cartDiv.innerHTML = "";
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        cartDiv.innerHTML = `
+            <div class="empty-cart">
+                <div>🛍️</div>
+                Your cart is waiting for something delicious!
+            </div>
+        `;
+    }
+
+    cart.forEach(item => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-row";
+
+        const image = document.createElement("img");
+        image.className = "cart-thumb";
+        image.src = item.image;
+        image.alt = item.name;
+        image.loading = "lazy";
+        setImageFallback(image);
+
+        const details = document.createElement("div");
+        details.className = "cart-details";
+
+        const name = document.createElement("div");
+        name.className = "cart-name";
+        name.textContent = item.name;
+
+        const restaurant = document.createElement("div");
+        restaurant.className = "cart-restaurant";
+        restaurant.textContent = "📍 " + item.restaurant;
+
+        details.append(name, restaurant);
+
+        const itemLayout = document.createElement("div");
+        itemLayout.className = "cart-item-layout";
+        itemLayout.append(image, details);
+
+        const controls = document.createElement("div");
+        controls.className = "cart-controls";
+
+        const quantity = document.createElement("div");
+        quantity.className = "quantity";
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.textContent = "−";
+        minus.title = "Decrease quantity";
+        minus.disabled = cartBusy || orderBusy;
+
+        minus.addEventListener("click", () => {
+            changeQuantity(item.dish_id, item.qty - 1);
+        });
+
+        const count = document.createElement("span");
+        count.textContent = item.qty;
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.textContent = "+";
+        plus.title = "Increase quantity";
+        plus.disabled = cartBusy || orderBusy || item.qty >= 50;
+
+        plus.addEventListener("click", () => {
+            changeQuantity(item.dish_id, item.qty + 1);
+        });
+
+        quantity.append(minus, count, plus);
+
+        const price = document.createElement("span");
+        price.className = "cart-price";
+        price.textContent = "₹" + lineTotal.toFixed(2);
+
+        controls.append(quantity, price);
+        row.append(itemLayout, controls);
+
+        cartDiv.appendChild(row);
+    });
+
+    document.getElementById("total").textContent =
+        "₹" + total.toFixed(2);
+
+    const clearButton = document.querySelector(".clear-btn");
+
+    if (clearButton) {
+        clearButton.disabled =
+            cartBusy || orderBusy || cart.length === 0;
+    }
+
+    document.getElementById("checkoutButton").disabled =
+        cartBusy || orderBusy || cart.length === 0;
+}
+
+
+// ---------------- CLEAR CART ----------------
+
+async function clearCart() {
+    if (!token || cartBusy || orderBusy || cart.length === 0) return;
+
+    if (!confirm("Are you sure you want to clear your cart?")) return;
+
+    try {
+        setBusy(true);
+
+        for (const item of [...cart]) {
+            await setBackendQuantity(item.dish_id, 0);
+        }
+
+        currentPreview = null;
+        await loadCart();
+
+        document.getElementById("message").textContent =
+            "Your cart has been cleared.";
+
+    } catch (error) {
+        alert("Could not clear cart: " + error.message);
+
+        try {
+            await loadCart();
+        } catch (refreshError) {
+            console.error(refreshError);
+        }
+    } finally {
+        setBusy(false);
+    }
+}
+
+
+// ---------------- CHECKOUT ----------------
+
+async function previewOrder() {
+    if (!token || cartBusy || orderBusy) return;
+
+    if (cart.length === 0) {
+        alert("Your cart is empty. Please add food first.");
+        return;
+    }
+
+    const button = document.getElementById("checkoutButton");
+    const panel = document.getElementById("orderPanel");
+
+    try {
+        button.disabled = true;
+        button.textContent = "Preparing your order...";
+        panel.hidden = false;
+        panel.textContent = "Loading order preview...";
+
+        const preview = await apiRequest("/api/orders/preview", {
+            method: "POST"
+        });
+
+        currentPreview = preview;
+        showOrderPreview(preview);
+
+    } catch (error) {
+        panel.hidden = false;
+        panel.textContent = "Preview failed: " + error.message;
+    } finally {
+        button.disabled = cart.length === 0;
+        button.textContent = "Proceed to checkout →";
+    }
+}
+
+
+function showOrderPreview(preview) {
+    const panel = document.getElementById("orderPanel");
+    panel.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent = "📋 Order Preview";
+
+    const address = document.createElement("p");
+    address.textContent = "Delivery address: " + preview.address;
+
+    const itemList = document.createElement("div");
+
+    preview.cart.items.forEach(item => {
+        const line = document.createElement("p");
+        line.textContent =
+            item.name + " × " + item.qty +
+            " — ₹" + (item.price * item.qty).toFixed(2);
+
+        itemList.appendChild(line);
+    });
+
+    const total = document.createElement("h3");
+    total.textContent =
+        "Total: ₹" + preview.cart.total.toFixed(2);
+
+    const warning = document.createElement("p");
+    warning.textContent = preview.warning || "";
+
+    const confirmButton = document.createElement("button");
+    confirmButton.className = "order-action";
+    confirmButton.textContent = "Yes, confirm and place order";
+    confirmButton.onclick = placeOrder;
+
+    const note = document.createElement("p");
+    note.textContent =
+        "Your order will only be placed after you click the confirmation button.";
+
+    panel.append(
+        heading,
+        address,
+        itemList,
+        total,
+        warning,
+        confirmButton,
+        note
+    );
+}
+
+
+// ---------------- PLACE ORDER ----------------
+
+async function placeOrder() {
+    if (!currentPreview || !token || orderBusy) return;
+
+    const preview = currentPreview;
+    const extraConfirmation = preview.needs_extra_confirmation;
+
+    if (extraConfirmation) {
+        const accepted = confirm(
+            "Your order total is ₹" +
+            preview.cart.total.toFixed(2) +
+            ", which exceeds your budget or ₹2,000.\n\n" +
+            "Do you explicitly approve this higher total?"
+        );
+
+        if (!accepted) return;
+    }
+
+    if (!confirm(
+        "Please confirm your order of ₹" +
+        preview.cart.total.toFixed(2) +
+        ".\n\nDo you want to place this order?"
+    )) {
+        return;
+    }
+
+    orderBusy = true;
+    displayCart();
+
+    const panel = document.getElementById("orderPanel");
+    const button = panel.querySelector(".order-action");
+
+    if (button) button.disabled = true;
+
+    try {
+        panel.insertAdjacentText("beforeend", "\nPlacing your order...");
+
+        const result = await apiRequest("/api/orders/place", {
+            method: "POST",
+            body: JSON.stringify({
+                confirmation_id: preview.confirmation_id,
+                user_confirmed_high_total: extraConfirmation
+            })
+        });
+
+        currentOrderId = result.order_id;
+        currentPreview = null;
+
+        panel.replaceChildren();
+
+        const success = document.createElement("h3");
+        success.textContent = "🎉 Order placed successfully!";
+
+        const id = document.createElement("p");
+        id.textContent = "Order ID: " + currentOrderId;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: " + result.status;
+
+        const total = document.createElement("p");
+        total.textContent = "Total: ₹" + result.total;
+
+        const trackButton = document.createElement("button");
+        trackButton.className = "order-action";
+        trackButton.textContent = "Track my order";
+        trackButton.onclick = trackOrder;
+
+        panel.append(success, id, status, total, trackButton);
+
+        await loadCart();
+
+        document.getElementById("message").textContent =
+            "Your order has been placed successfully!";
+
+    } catch (error) {
+        panel.replaceChildren();
+
+        const message = document.createElement("p");
+        message.textContent = "Could not place order: " + error.message;
+
+        const retry = document.createElement("button");
+        retry.className = "order-action";
+        retry.textContent = "Get a new order preview";
+        retry.onclick = previewOrder;
+
+        panel.append(message, retry);
+        currentPreview = null;
+
+    } finally {
+        orderBusy = false;
+        displayCart();
+    }
+}
+
+
+// ---------------- TRACK ORDER ----------------
+
+async function trackOrder() {
+    if (!currentOrderId || orderBusy) return;
+
+    const panel = document.getElementById("orderPanel");
+
+    try {
+        const result = await apiRequest(
+            "/api/orders/" + encodeURIComponent(currentOrderId),
+            { method: "GET" }
+        );
+
+        panel.replaceChildren();
+
+        const heading = document.createElement("h3");
+        heading.textContent = "📦 Order Tracking";
+
+        const id = document.createElement("p");
+        id.textContent = "Order ID: " + result.order_id;
+
+        const status = document.createElement("p");
+        status.textContent = "Current status: " + result.status;
+
+        const total = document.createElement("p");
+        total.textContent = "Order total: ₹" + result.total;
+
+        const refresh = document.createElement("button");
+        refresh.className = "order-action";
+        refresh.textContent = "Refresh status";
+        refresh.onclick = trackOrder;
+
+        panel.append(heading, id, status, total, refresh);
+
+        if (["PLACED", "ACCEPTED"].includes(result.status)) {
+            const cancel = document.createElement("button");
+            cancel.className = "order-action cancel-order-btn";
+            cancel.textContent = "Cancel order";
+            cancel.onclick = cancelOrder;
+            panel.appendChild(cancel);
+        }
+
+    } catch (error) {
+        panel.textContent = "Tracking failed: " + error.message;
+    }
+}
+
+
+// ---------------- CANCEL ORDER ----------------
+
+async function cancelOrder() {
+    if (!currentOrderId || orderBusy) return;
+
+    if (!confirm("Are you sure you want to cancel this order?")) {
+        return;
+    }
+
+    const panel = document.getElementById("orderPanel");
+
+    try {
+        const result = await apiRequest(
+            "/api/orders/" +
+            encodeURIComponent(currentOrderId) +
+            "/cancel",
+            { method: "POST" }
+        );
+
+        panel.replaceChildren();
+
+        const message = document.createElement("h3");
+        message.textContent = "Order status: " + result.status;
+
+        panel.appendChild(message);
+
+        document.getElementById("message").textContent =
+            "Order cancellation completed.";
+
+    } catch (error) {
+        alert("Could not cancel order: " + error.message);
+    }
+}
+
+
+// ==================================================
+//              ASK TWIGGY GENIE
+// ==================================================
+
+async function sendGenieMessage() {
+    const input = document.getElementById("genieInput");
+    const reply = document.getElementById("genieReply");
+
+    const message = input.value.trim();
+
+    if (!message) {
+        reply.textContent = "Please tell me what you would like to eat.";
+        return;
+    }
+
+    if (!token) {
+        reply.textContent = "Please wait. Connecting to Twiggy Genie...";
+        return;
+    }
+
+    if (genieBusy) return;
+
+    genieBusy = true;
+    reply.textContent = "✨ Genie is thinking...";
+
+    try {
+        const result = await apiRequest("/api/genie", {
+            method: "POST",
+            body: JSON.stringify({
+                message: message,
+                selected_dish_id: selectedGenieDishId,
+                qty: 1
+            })
+        });
+
+        reply.textContent = result.reply || "Here is what I found.";
+
+        if (result.action === "search") {
+            selectedGenieDishId = null;
+            displayGenieResults(result.dishes || []);
+        }
+
+        else if (result.action === "added_to_cart") {
+            selectedGenieDishId = null;
+
+            await loadCart();
+
+            document.getElementById("genieResults").replaceChildren();
+
+            reply.textContent =
+                result.reply + " 🛒 Your cart has been updated.";
+
+            currentPreview = null;
+        }
+
+        else if (result.action === "select_dish") {
+            reply.textContent = result.reply;
+        }
+
+        input.value = "";
+
+    } catch (error) {
+        reply.textContent =
+            "Sorry, Genie could not complete your request: " +
+            error.message;
+
+    } finally {
+        genieBusy = false;
+    }
+}
+
+
+// ---------------- DISPLAY GENIE RESULTS ----------------
+
+function displayGenieResults(dishes) {
+    const resultsDiv = document.getElementById("genieResults");
+
+    resultsDiv.replaceChildren();
+
+    if (!dishes.length) {
+        resultsDiv.textContent =
+            "No matching dishes found. Try another search.";
+        return;
+    }
+
+    dishes.forEach(dish => {
+        dishCache.set(String(dish.dish_id), dish);
+
+        const card = document.createElement("article");
+        card.className = "genie-result-card";
+
+        const image = document.createElement("img");
+        image.src = getFoodImage(dish.name);
+        image.alt = dish.name;
+        image.loading = "lazy";
+        setImageFallback(image);
+
+        const info = document.createElement("div");
+        info.className = "genie-result-info";
+
+        const name = document.createElement("h3");
+        name.textContent = dish.name;
+
+        const restaurant = document.createElement("p");
+        restaurant.textContent = "📍 " + dish.restaurant;
+
+        const price = document.createElement("p");
+        price.textContent = "💰 ₹" + dish.price;
+
+        const eta = document.createElement("p");
+        eta.textContent = "🕒 " + dish.eta_min + " minutes";
+
+        const diet = document.createElement("p");
+        diet.textContent = "🥗 " + dish.diet;
+
+        const selectButton = document.createElement("button");
+        selectButton.type = "button";
+        selectButton.className = "genie-select-btn";
+        selectButton.textContent = "Select for Genie";
+
+        selectButton.onclick = () => {
+            selectedGenieDishId = String(dish.dish_id);
+
+            document.querySelectorAll(".genie-select-btn").forEach(button => {
+                button.textContent = "Select for Genie";
+                button.disabled = false;
+            });
+
+            selectButton.textContent = "✓ Selected";
+            selectButton.disabled = true;
+
+            document.getElementById("genieReply").textContent =
+                dish.name +
+                " selected! Now type: Add this to my cart.";
+        };
+
+        info.append(
+            name,
+            restaurant,
+            price,
+            eta,
+            diet,
+            selectButton
+        );
+
+        card.append(image, info);
+        resultsDiv.appendChild(card);
+    });
+}
+
+
+// ---------------- ENTER KEY SUPPORT ----------------
+
+document.getElementById("genieInput").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            sendGenieMessage();
+        }
+    }
+);
+
+
+// ---------------- START APPLICATION ----------------
+
+connectBackend();
+
+</script>
+</body>
+</html>
